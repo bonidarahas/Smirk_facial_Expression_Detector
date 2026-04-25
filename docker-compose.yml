@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  smirk-api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./model/weights:/app/model/weights:ro
+    environment:
+      - MODEL_PATH=/app/model/weights/smirk_cnn.keras
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3

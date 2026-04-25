@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Environments
+.venv/
+.venv-wsl/
+
+# Secrets
+.env
+
+# Model weights & eval (large files)
+*.keras
+*.h5
+*.pb
+model/weights/
+model/eval_results/
+
+# Dataset & zip (large files)
+data/
+*.zip
+
+# Generated outputs
+results/
+results.json
+annotated/
+
+# Dev tooling
+.pytest_cache/
+.mypy_cache/
+.claude/
+dist/
+build/
+*.egg-info/
